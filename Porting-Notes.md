@@ -13,8 +13,8 @@ Looking at the [PDP-11 Instruction Set](https://web.archive.org/web/201105141050
 
 Table 5-2 from this [PDP-11 C Guide to Programming](http://mim.update.uu.se/manuals/layered/pdp11c3.pdf) listed the following types and sizes:
 
-32-bit: long, long int, signed int, signed long int, unsigned long, unsigned long int
-16-bit: int, short, short int, signed, signed int, signed short, signed short int, unsigned, unsigned short, unsighed short int
-8-bit: char, signed char, unsigned char
+* 32-bit: long, long int, signed int, signed long int, unsigned long, unsigned long int
+* 16-bit: int, short, short int, signed, signed int, signed short, signed short int, unsigned, unsigned short, unsighed short int
+* 8-bit: char, signed char, unsigned char
 
-Based on this, converting all `int`s and `short`s to int16_t should resolve any issues due to type size mismatches.
+Based on this, converting certain `int`s and all `short`s to int16_t should resolve any issues due to type size mismatches on current architectures.
