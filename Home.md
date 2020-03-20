@@ -8,7 +8,5 @@ Rob mentioned [the difficulty of porting](https://minnie.tuhs.org/pipermail/tuhs
 # Motivation
 I enjoy C and am also interested in the history of the language along with the roots of UNIX. The challenge of porting a 45+ year old program seemed like a fun way to connect myself to that history.
 
-# First compilation
-A quick browse through the initial source shows a lot of pre-standardized C conventions. Creating a `Makefile` (BSD flavor) for this to ease the process only confirmed this through the variety of errors that were produced.
-
-Many were expected, such as leaving out `int` wherever it would normally be placed, as this was the default type when not specified. The use of the `=-` and `=+` operators I've never seen before either (swapping the characters resolved those errors). The use of `signal(2)` was pretty much the same, but needed to use the macro `SIG_INT` rather than `1` which was the old `func`/`label` to indicate an ignored signal. There was a missing close bracket on the use of `usort`, but copying the pattern used for `sort` was an easy fix.
+# Platform
+Since this was originally a UNIX program, it seemed fitting to use a BSD as the first target. FreeBSD is the most popular (and forgiving), so I quickly setup a VM running FreeBSD 12.1 (amd64) and got to work.
